@@ -28,4 +28,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
             .body(Map.of("erro", ex.getMessage()));
     }
+    @ExceptionHandler(ViajanteNaoEncontradaException.class)
+    public ResponseEntity<Map<String, String>> tratarNaoEncontrada(ViajanteNaoEncontradaException ex) {
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("erro", ex.getMessage()));
+    }
 }

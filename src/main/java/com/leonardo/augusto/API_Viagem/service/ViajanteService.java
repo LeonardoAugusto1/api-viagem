@@ -39,7 +39,7 @@ public class ViajanteService {
         return viajanteRepository.save(viajanteEncontrado);
     }
 
-    public Viajante desativarViajante(Long id)   {
+    public Viajante desativarViajante(Long id) {
         Viajante viajante = buscarViajantePorId(id);
        viajante.setAtivo(false);
 

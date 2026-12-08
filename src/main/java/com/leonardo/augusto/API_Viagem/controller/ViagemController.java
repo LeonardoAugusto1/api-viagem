@@ -1,6 +1,7 @@
 package com.leonardo.augusto.API_Viagem.controller;
 
 import com.leonardo.augusto.API_Viagem.model.Viagem;
+import com.leonardo.augusto.API_Viagem.model.Viajante;
 import com.leonardo.augusto.API_Viagem.service.ViagemService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -9,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("Viagens")
+@RequestMapping("/Viagens")
 public class ViagemController {
 
     private final ViagemService viagemService;
@@ -22,6 +23,7 @@ public class ViagemController {
         Viagem viagemCadastrada = viagemService.cadastrar(viagem);
         return ResponseEntity.ok(viagemCadastrada);
     }
+
     @GetMapping
     public List<Viagem> listartodos(){return viagemService.listarViagens();}
 

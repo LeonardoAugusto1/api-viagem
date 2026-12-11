@@ -1,5 +1,6 @@
 package com.leonardo.augusto.API_Viagem.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.leonardo.augusto.API_Viagem.utils.StatusDaViagem;
 import jakarta.persistence.*;
 
@@ -59,6 +60,7 @@ public class Viagem {
         this.reservas = reservas;
     }
 
+    @JsonIgnore
     @OneToMany(mappedBy = "viagem")
     private List<Reserva> reservas = new ArrayList<>();
 
@@ -105,13 +107,4 @@ public class Viagem {
         this.preco = preco;
     }
 
-    public Viagem(LocalDateTime saida, LocalDateTime chegada, String origem, String destino, StatusDaViagem estado, BigDecimal preco, int capacidade) {
-        this.chegada = chegada;
-        this.saida = saida;
-        this.origem = origem;
-        this.destino = destino;
-        this.estado = estado;
-        this.preco = preco;
-        this.capacidade = capacidade;
-    }
 }

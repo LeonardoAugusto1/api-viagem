@@ -1,5 +1,6 @@
 package com.leonardo.augusto.API_Viagem.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ public class Viajante {
     private String email;
 
     private boolean ativo;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "viajante")
     private List<Reserva> reservas = new ArrayList<>();
 
@@ -62,11 +63,5 @@ public class Viajante {
 
 
     public Viajante(){
-    }
-    public Viajante(Long id, String nome, String email,boolean ativo) {
-        this.id = id;
-        this.nome = nome;
-        this.email = email;
-        this.ativo = ativo;
     }
 }

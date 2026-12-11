@@ -82,8 +82,13 @@ public class ReservaService {
             reserva.setSituacao(StatusReserva.EM_ESPERA);
         }
 
+        reserva.setViagem(viagem);
+        reserva.setViajante(viajante);
+        reserva.setCriadaEm(LocalDateTime.now());
+
         return reservaRepository.save(reserva);
     }
+
 
     // CANCELAR RESERVA
     @Transactional
